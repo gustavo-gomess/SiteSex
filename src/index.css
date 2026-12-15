@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Valores iniciais; cada vitrine troca essas variáveis (src/lib/tema.ts). */
+  :root {
+    --v-bg: 250 246 241;
+    --v-card: 255 255 255;
+    --v-soft: 243 236 228;
+    --v-ink: 21 17 18;
+    --v-muted: 111 104 101;
+    --v-acc: 122 31 58;
+    --v-acc2: 199 159 132;
+    --v-on: 255 255 255;
+    --v-display: "Cormorant Garamond";
+  }
+  body {
+    @apply bg-v-bg font-sans text-v-ink antialiased;
+    transition: background-color 0.4s;
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--v-acc));
+    outline-offset: 2px;
+  }
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 text-[15px] font-semibold transition active:scale-[.98] disabled:pointer-events-none disabled:opacity-40;
+  }
+  .btn-dark {
+    @apply btn bg-v-ink text-v-bg hover:opacity-90;
+  }
+  .btn-acc {
+    @apply btn relative overflow-hidden bg-v-acc text-v-on shadow-[0_10px_26px_-12px_rgb(var(--v-acc)/.9)] hover:-translate-y-px hover:shadow-[0_16px_32px_-12px_rgb(var(--v-acc))];
+    background-image: linear-gradient(
+      120deg,
+      rgb(var(--v-acc)) 0%,
+      rgb(var(--v-acc)) 45%,
+      rgb(var(--v-acc2) / 0.9) 140%
+    );
+  }
+  .btn-acc::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 35%,
+      rgb(255 255 255 / 0.35) 50%,
+      transparent 65%
+    );
+    transform: translateX(-120%);
+    animation: sheen 4.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+  /* Faixa de promoção do topo */
+  .faixa-promo {
+    background: linear-gradient(
+      90deg,
+      rgb(var(--v-acc)),
+      rgb(var(--v-acc2) / 0.95),
+      rgb(var(--v-acc))
+    );
+    background-size: 200% 100%;
+    animation: gradiente 9s ease-in-out infinite;
+  }
+  /* Selo de desconto nos cartões */
+  .selo-oferta {
+    background: linear-gradient(
+      110deg,
+      rgb(var(--v-acc)) 30%,
+      rgb(255 255 255 / 0.55) 50%,
+      rgb(var(--v-acc)) 70%
+    );
+    background-size: 250% 100%;
+    animation: shimmer 3.5s linear infinite;
+  }
+  .selo-icone {
+    background: radial-gradient(
+      circle at 30% 25%,
+      rgb(var(--v-acc2) / 0.35),
+      rgb(var(--v-acc) / 0.14)
+    );
+  }
+  /* Texto de oferta com degradê que se move */
+  .texto-brilho {
+    background: linear-gradient(90deg, rgb(var(--v-acc)), rgb(var(--v-acc2)), rgb(var(--v-acc)));
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradiente 5s ease-in-out infinite;
+  }
+  @keyframes sheen {
+    0%,
+    60% {
+      transform: translateX(-120%);
+    }
+    100% {
+      transform: translateX(120%);
+    }
+  }
+  @keyframes gradiente {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+  .btn-zap {
+    @apply btn bg-zap-500 text-white hover:bg-zap-600;
+  }
+  .btn-line {
+    @apply btn border border-v-ink/20 bg-transparent text-v-ink hover:border-v-ink;
+  }
+  .eyebrow {
+    @apply text-[13px] font-semibold text-v-acc;
+  }
+  .h-display {
+    @apply font-v font-medium leading-[1.05] text-v-ink;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .field {
+    @apply h-12 w-full rounded-xl border border-v-ink/15 bg-v-card px-4 text-[16px] text-v-ink outline-none transition placeholder:text-v-muted/70 focus:border-v-acc focus:ring-2 focus:ring-v-acc/20;
+  }
+  .shine {
+    background-image: linear-gradient(110deg, transparent 30%, #ffffff59 50%, transparent 70%);
+    background-size: 200% 100%;
+  }
+  .glass {
+    @apply bg-v-card/70 backdrop-blur-md;
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+    transition:
+      opacity 0.7s,
+      transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

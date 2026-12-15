@@ -1,0 +1,2 @@
+Coloque aqui as fotos dos produtos, uma pasta por catálogo.
+Ex.: public/fotos/perfumes/frasco-rosa.jpg  →  no produto: images: ["/fotos/perfumes/frasco-rosa.jpg"]
